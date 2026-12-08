@@ -2,13 +2,15 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows-blue.svg)](https://github.com/{{OWNER}}/{{HUB_REPO}})
+[![Sync to Gitee](https://github.com/{{OWNER}}/{{HUB_REPO}}/actions/workflows/sync-to-gitee.yml/badge.svg)](https://github.com/{{OWNER}}/{{HUB_REPO}}/actions/workflows/sync-to-gitee.yml)
+
+**English** | [中文](README.md)
 
 **A scaffold that lets multiple AIs switch seamlessly and share one project.**
 
 If you use Claude, CodeBuddy/WorkBuddy, DSH, Codex or Cursor, the worst part is re-explaining the same background every time you switch tools. Harness Kit makes every AI read and write the same Markdown files. Context lives locally + in git, decoupled from any AI platform. Switch AI or switch machine — open the folder and keep going.
 
 [中文文档](README.md)
-
 ## Three iron rules
 
 1. **Human decides** — direction, trade-offs, publishing, spending: the AI proposes, the human decides.
@@ -78,6 +80,28 @@ Init replaces every placeholder with your values and produces your personalized 
 | `console_port` | console port (default 4788) |
 | `github_proxy` | GitHub proxy (optional) |
 | `ai_tools` | entries to generate: CODEBUDDY / AGENTS / CLAUDE |
+
+## Placeholders
+
+Template files use `{{XXX}}` placeholders. `init.ps1` replaces all of them in place with your values:
+
+- To change config later, just run `init.ps1` again (it re-prompts and overwrites).
+- Don't re-run it on an already-initialized repo — it would overwrite your manual edits. Edit `config.json` and the affected files directly instead.
+
+| Placeholder | Becomes | Where |
+|---|---|---|
+| `{{OWNER}}` | GitHub username | README, LICENSE, installer |
+| `{{GITEE_OWNER}}` | Gitee username | installer |
+| `{{HUB_REPO}}` | hub repo name | README, AGENTS.md |
+| `{{USER_NAME}}` | git identity name | AGENTS.md, installer |
+| `{{USER_EMAIL}}` | git identity email | installer |
+| `{{PROJECTS_ROOT}}` | default projects root | AGENTS.md, templates (auto-escaped to `\\` inside JSON) |
+| `{{CONSOLE_PORT}}` | console port | 启动控制台.bat |
+| `{{GITHUB_PROXY}}` | GitHub proxy | as needed |
+| `{{AI_ENTRY_FILES}}` | chosen entry file names | as needed |
+| `{{YEAR}}` | current year (automatic) | LICENSE copyright line |
+
+`new-project.ps1` also has `{{NAME}}` / `{{DESC}}` / `{{REPO_NAME}}` — those are **runtime** placeholders filled from CLI args, no manual editing needed.
 
 ## Auto-sync to Gitee (GitHub Actions)
 

@@ -2,6 +2,9 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows-blue.svg)](https://github.com/{{OWNER}}/{{HUB_REPO}})
+[![Sync to Gitee](https://github.com/{{OWNER}}/{{HUB_REPO}}/actions/workflows/sync-to-gitee.yml/badge.svg)](https://github.com/{{OWNER}}/{{HUB_REPO}}/actions/workflows/sync-to-gitee.yml)
+
+**中文** | [English](README_EN.md)
 
 **让多个 AI 无缝切换、共享同一个项目的脚手架。**
 
@@ -77,6 +80,28 @@
 | `console_port` | 控制台端口（默认 4788） |
 | `github_proxy` | GitHub 代理（可空） |
 | `ai_tools` | 要生成的入口文件：CODEBUDDY / AGENTS / CLAUDE |
+
+## 占位符清单
+
+模板仓库里的文件用 `{{XXX}}` 占位。`init.ps1` 跑完后会把它们全部替换成你的值，**替换是原地覆盖**，所以：
+
+- 想改配置，重新跑 `init.ps1` 即可（会重新询问并覆盖）。
+- 已经初始化过的仓库不要再跑一次，否则会覆盖你手改的内容——需要改就直接编辑 `config.json` 和相应文件。
+
+| 占位符 | 替换为 | 出现位置 |
+|---|---|---|
+| `{{OWNER}}` | GitHub 用户名 | README、LICENSE、installer |
+| `{{GITEE_OWNER}}` | Gitee 用户名 | installer |
+| `{{HUB_REPO}}` | 中枢仓库名 | README、AGENTS.md |
+| `{{USER_NAME}}` | git 提交身份名 | AGENTS.md、installer |
+| `{{USER_EMAIL}}` | git 提交邮箱 | installer |
+| `{{PROJECTS_ROOT}}` | 项目默认根目录 | AGENTS.md、模板（JSON 文件内自动转双反斜杠） |
+| `{{CONSOLE_PORT}}` | 控制台端口 | 启动控制台.bat |
+| `{{GITHUB_PROXY}}` | GitHub 代理 | 按需 |
+| `{{AI_ENTRY_FILES}}` | 选中的入口文件名列表 | 按需 |
+| `{{YEAR}}` | 当前年份（自动） | LICENSE 版权行的年份 |
+
+`new-project.ps1` 里另有 `{{NAME}}` / `{{DESC}}` / `{{REPO_NAME}}`，那是**运行时**占位符（新建项目时用参数填），不用手动改。
 
 ## 常见问题
 
