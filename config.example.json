@@ -1,0 +1,23 @@
+{
+  "_comment": "Harness Kit 配置样例。clone 模板后运行 init.ps1 会生成真正的 config.json。",
+  "_fields": {
+    "owner": "GitHub 用户名（必填）",
+    "gitee_owner": "Gitee 用户名（可空字符串，留空则只用 GitHub）",
+    "hub_repo": "中枢仓库名（默认 my-harness）",
+    "user_name": "git 提交身份名",
+    "user_email": "git 提交邮箱",
+    "projects_root": "新项目默认根目录（Windows 路径，JSON 里反斜杠写成 \\）",
+    "console_port": "本地控制台端口（默认 4788）",
+    "github_proxy": "GitHub 代理地址（可空，如 http://127.0.0.1:7897）",
+    "ai_tools": "要生成的 AI 入口文件：CODEBUDDY / AGENTS / CLAUDE"
+  },
+  "owner": "your-github-name",
+  "gitee_owner": "",
+  "hub_repo": "my-harness",
+  "user_name": "Your Name",
+  "user_email": "you@example.com",
+  "projects_root": "D:\\projects",
+  "console_port": 4788,
+  "github_proxy": "",
+  "ai_tools": ["CODEBUDDY", "AGENTS", "CLAUDE"]
+}

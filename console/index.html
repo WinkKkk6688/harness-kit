@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harness Kit 控制台</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="dot"></span> Harness Kit <small>控制台</small></div>
+    <div class="hub" id="hubName">—</div>
+  </header>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>项目列表</h2>
+      <button id="refreshBtn" class="ghost">刷新</button>
+    </div>
+    <div id="projects" class="projects"><div class="empty">加载中…</div></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>操作终端</h2><span id="status" class="status">就绪</span></div>
+    <div id="term" class="term"></div>
+    <form id="actionForm" class="action-bar">
+      <select id="action">
+        <option value="pull">拉取 (pull)</option>
+        <option value="push">推送 (push)</option>
+        <option value="new">新建项目 (new)</option>
+        <option value="clone">克隆 (clone)</option>
+      </select>
+      <input id="arg" placeholder="项目名 / 路径（new/clone 时填）" autocomplete="off">
+      <input id="msg" placeholder="提交说明（push 时填，可空）" autocomplete="off">
+      <button type="submit" id="runBtn">执行</button>
+    </form>
+  </section>
+
+  <footer>Harness Kit · 让多 AI 无缝切换 · 所有上下文在本地 + git</footer>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
