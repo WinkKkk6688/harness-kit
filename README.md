@@ -103,6 +103,10 @@
 
 `new-project.ps1` 里另有 `{{NAME}}` / `{{DESC}}` / `{{REPO_NAME}}`，那是**运行时**占位符（新建项目时用参数填），不用手动改。
 
+## 想做一个自己的类似项目？
+
+看 [PUBLISH.md](PUBLISH.md) —— 从零到发布的完整清单，含编码铁律、脱敏审计、模板仓库设置、Gitee 镜像、Actions 自动同步，以及本项目踩过的全部坑的速查表。
+
 ## 常见问题
 
 - **PowerShell 脚本中文乱码 / 跑不起来**：`.ps1` 必须存成 UTF-8 **带 BOM**；`.bat` 必须 UTF-8 **无 BOM** 且首行 `chcp 65001`；执行策略受限时用 `powershell -ExecutionPolicy Bypass -File xxx.ps1`。

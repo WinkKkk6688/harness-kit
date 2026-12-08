@@ -108,6 +108,10 @@ Template files use `{{XXX}}` placeholders. `init.ps1` replaces all of them in pl
 `.github/workflows/sync-to-gitee.yml` mirrors `main` to Gitee on every push.
 Set two repo secrets first: `GITEE_USERNAME` and `GITEE_TOKEN` (a personal access token with `projects` scope). Without them the job skips silently — safe for template users who haven't configured Gitee.
 
+## Building your own project like this?
+
+See [PUBLISH.md](PUBLISH.md) — the full zero-to-publish checklist: encoding rules, desensitization audit, template repo setup, Gitee mirror, GitHub Actions auto-sync, plus a lookup table of every pitfall hit while shipping this repo.
+
 ## FAQ
 
 - **PowerShell garbled / won't run**: `.ps1` must be UTF-8 **with BOM**; `.bat` UTF-8 **without BOM** plus `chcp 65001`; if execution policy blocks, use `powershell -ExecutionPolicy Bypass -File xxx.ps1`.
